@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdul Fariz | Personal Resume Website</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0f172a;
+  color: white;
+}
+
+/* Navigation */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #050505;
+  padding: 20px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 5px 10px rgba(0,0,0,.3);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  margin-left: 18px;
+  font-weight: bold;
+  transition: .3s;
+  position: relative;
+  font-size: 14px;
+}
+
+nav a:hover { color: #38bdf8; }
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 3px;
+  background: #38bdf8;
+  transition: .4s;
+}
+
+nav a:hover::after { width: 100%; }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 140px 10%;
+  gap: 50px;
+}
+
+.hero-text { flex: 1; }
+.hero-text h1 { font-size: 55px; }
+.hero-text span { color: #38bdf8; }
+.hero-text h3 { margin: 20px 0; }
+.hero-text p { font-size: 18px; line-height: 1.8; }
+
+.button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 35px;
+  background: #38bdf8;
+  text-decoration: none;
+  color: white;
+  border-radius: 30px;
+  transition: .3s;
+}
+
+.button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #38bdf8;
+}
+
+.hero-image { flex: 1; text-align: center; }
+
+.hero-image img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 6px solid #38bdf8;
+  object-fit: cover;
+  box-shadow: 0 0 25px #38bdf8;
+}
+
+/* Section */
+section { padding: 100px 10%; }
+
+.section-title {
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 40px;
+  color: #38bdf8;
+}
+
+.card {
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,.4);
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+table td {
+  padding: 15px;
+  border-bottom: 1px solid #334155;
+}
+
+.label {
+  font-weight: bold;
+  color: #38bdf8;
+  width: 200px;
+}
+
+/* Skills */
+.skill-bar-wrap { margin-bottom: 18px; }
+.skill-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 15px; }
+.skill-label span:last-child { color: #38bdf8; }
+.progress-track {
+  background: #0f172a;
+  border-radius: 30px;
+  height: 14px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  transition: width 1.2s ease;
+}
+
+/* Gallery */
+.gallery {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.gallery img {
+  width: 300px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.4);
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #38bdf8;
+}
+
+/* Audio Player */
+.audio-section { display: flex; flex-direction: column; gap: 20px; }
+
+.audio-card {
+  background: #1e293b;
+  border-radius: 15px;
+  padding: 25px 30px;
+  border-left: 5px solid #38bdf8;
+  transition: .3s;
+}
+
+.audio-card:hover { box-shadow: 0 0 15px rgba(56,189,248,.3); }
+
+.audio-card h3 {
+  color: #38bdf8;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.audio-card p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.audio-card audio {
+  width: 100%;
+  border-radius: 8px;
+  accent-color: #38bdf8;
+}
+
+/* Video Player */
+.video-section { display: flex; flex-direction: column; gap: 40px; }
+
+.video-card {
+  background: #1e293b;
+  border-radius: 15px;
+  padding: 25px 30px;
+  transition: .3s;
+}
+
+.video-card:hover { box-shadow: 0 0 20px rgba(56,189,248,.3); }
+
+.video-card h3 {
+  color: #38bdf8;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.video-card p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.video-card video {
+  width: 100%;
+  border-radius: 10px;
+  border: 3px solid #38bdf8;
+  box-shadow: 0 0 20px rgba(56,189,248,.25);
+}
+
+/* Experience timeline */
+.timeline-item h3 { color: #38bdf8; margin-bottom: 5px; }
+.timeline-item h4 { color: #94a3b8; margin-bottom: 8px; font-weight: normal; }
+.timeline-item p { line-height: 1.7; margin-bottom: 5px; }
+
+/* Education table */
+.edu-table th {
+  background: #0f172a;
+  color: #38bdf8;
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.edu-table td { padding: 14px 15px; vertical-align: top; font-size: 14px; }
+.edu-table tr:last-child td { border-bottom: none; }
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.badge.current { background: #1d4ed8; color: #bfdbfe; }
+.badge.completed { background: #166534; color: #bbf7d0; }
+
+/* Family */
+.family-img {
+  display: block;
+  margin: 0 auto 20px;
+  width: 250px;
+  border-radius: 15px;
+  border: 5px solid #38bdf8;
+}
+
+.family-list { list-style: none; padding: 0; }
+.family-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #334155;
+  font-size: 15px;
+}
+.family-list li:last-child { border-bottom: none; }
+
+/* Back to top */
+#topBtn {
+  display: none;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #38bdf8;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 0 15px #38bdf8;
+  transition: .3s;
+}
+
+#topBtn:hover { transform: scale(1.1); }
+
+/* Footer */
+footer {
+  background: #050505;
+  text-align: center;
+  padding: 40px;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+  header { padding: 20px; flex-direction: column; gap: 15px; }
+  .logo { font-size: 16px; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; }
+  nav a { margin: 6px 8px; font-size: 12px; }
+  .hero { flex-direction: column; text-align: center; padding: 120px 5% 60px; }
+  .hero-text h1 { font-size: 36px; }
+  .hero-image img { width: 200px; height: 200px; }
+  section { padding: 70px 5%; }
+  .gallery img { width: 90%; height: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Fariz.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#biodata">Biodata</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#family">Family</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#muzik">Muzik</a>
+    <a href="#video">Video</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Hello, I'm<br><span>Abdul Fariz Bin Abdul Aziz</span></h1>
+    <h3>Information Science Student</h3>
+    <p>Welcome to my personal website. This website contains information about my biodata, education, work experience, family and memorable moments.</p>
+    <a href="#biodata" class="button">View Resume</a>
+  </div>
+  <div class="hero-image">
+    <!-- Tukar laluan gambar kepada nama fail anda -->
+    <img src="profile.jpeg" alt="Profile Picture">
+  </div>
+</section>
+
+<!-- BIODATA -->
+<section id="biodata">
+  <h2 class="section-title">Biodata</h2>
+  <div class="card">
+    <table>
+      <tr><td class="label">Full Name</td><td>Abdul Fariz Bin Abdul Aziz</td></tr>
+      <tr><td class="label">Date of Birth</td><td>9 July 2005</td></tr>
+      <tr><td class="label">Age</td><td>21 Years Old</td></tr>
+      <tr><td class="label">Nationality</td><td>Malaysian</td></tr>
+      <tr><td class="label">Email</td><td>abedulfariz97@gmail.com</td></tr>
+      <tr><td class="label">Phone</td><td>+60 11-69878890</td></tr>
+      <tr><td class="label">University</td><td>Universiti Teknologi MARA Rembau</td></tr>
+      <tr><td class="label">Programme</td><td>Diploma In Information Science</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2 class="section-title">Experience</h2>
+  <div class="card">
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Industrial Training</h3>
+        <h4>Perpustakaan Tun Abdul Razak (PTAR), UiTM Seremban 3</h4>
+        <p><strong>Duration:</strong> 8 February - 3 April 2026</p>
+        <p>Completed industrial training at PTAR UiTM Seremban 3. Assisted library staff in information services, customer service, digital resource management, cataloguing and daily library operations.</p>
+      </div>
+      <br>
+      <div class="timeline-item">
+        <h3>University Projects</h3>
+        <h4>Faculty Assignments</h4>
+        <p><strong>2024 - Present</strong></p>
+        <p>Participated in website development projects, video production, presentations, database assignments, and information management activities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2 class="section-title">Education</h2>
+  <div class="card">
+    <table class="edu-table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Institution</th>
+          <th>Programme</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2024 - Present</td>
+          <td><strong>Universiti Teknologi MARA Rembau</strong><br>Negeri Sembilan</td>
+          <td>Diploma in Information Science</td>
+          <td><span class="badge current">Current</span></td>
+        </tr>
+        <tr>
+          <td>2023 - 2024 (6 Bulan)</td>
+          <td><strong>Universiti Teknologi MARA Jengka</strong><br>Pahang</td>
+          <td>Pre-Diploma in Business and Management</td>
+          <td><span class="badge completed">Completed</span></td>
+        </tr>
+        <tr>
+          <td>2020 - 2022</td>
+          <td><strong>SMK Batu Muda</strong></td>
+          <td>Sijil Pelajaran Malaysia (SPM)</td>
+          <td><span class="badge completed">Completed</span></td>
+        </tr>
+        <tr>
+          <td>2018 - 2019</td>
+          <td><strong>SMK Puncak Alam 3</strong></td>
+          <td>Lower Secondary Education</td>
+          <td><span class="badge completed">Completed</span></td>
+        </tr>
+        <tr>
+          <td>2012 - 2017</td>
+          <td><strong>SK Puncak Alam 3</strong></td>
+          <td>Ujian Pencapaian Sekolah Rendah (UPSR)</td>
+          <td><span class="badge completed">Completed</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="card">
+
+    <div class="skill-bar-wrap">
+      <div class="skill-label"><span>HTML</span><span>90%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:90%"></div></div>
+    </div>
+
+    <div class="skill-bar-wrap">
+      <div class="skill-label"><span>CSS</span><span>85%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:85%"></div></div>
+    </div>
+
+    <div class="skill-bar-wrap">
+      <div class="skill-label"><span>Microsoft Office</span><span>85%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:85%"></div></div>
+    </div>
+
+    <div class="skill-bar-wrap">
+      <div class="skill-label"><span>Information Management</span><span>80%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:80%"></div></div>
+    </div>
+
+    <div class="skill-bar-wrap">
+      <div class="skill-label"><span>Video Editing</span><span>60%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:60%"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAMILY -->
+<section id="family">
+  <h2 class="section-title">Family</h2>
+  <div class="card">
+    <!-- Tukar laluan gambar kepada nama fail anda -->
+    <img src="family.jpeg" class="family-img" alt="Family Photo">
+    <h3 style="margin-bottom:15px;">My Family</h3>
+    <p style="line-height:1.8; margin-bottom:20px;">My family has always been my greatest source of motivation and inspiration. They continuously support me throughout my education and encourage me to achieve my goals. Their love, guidance, and encouragement have shaped me into the person I am today.</p>
+    <ul class="family-list">
+      <li><strong>Mother :</strong> Yusnee Binti Yusoff</li>
+      <li><strong>First Sibling :</strong> Abdul Fariz</li>
+      <li><strong>Second Sibling :</strong> Abdul Farrel</li>
+      <li><strong>Third Sibling :</strong> Abdul Fareeq</li>
+      <li><strong>Fourth Sibling :</strong> Abdul Fa'id</li>
+      <li><strong>Fifth Sibling :</strong> Nur Fareena</li>
+    </ul>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2 class="section-title">Gallery</h2>
+  <div class="gallery">
+    <!-- Tukar laluan gambar kepada nama fail anda -->
+    <img src="images1.jpeg" alt="Gallery Image 1">
+    <img src="images2.jpeg" alt="Gallery Image 2">
+    <img src="images3.jpeg" alt="Gallery Image 3">
+  </div>
+</section>
+
+<!-- MUZIK -->
+<section id="muzik">
+  <h2 class="section-title">🎵 Fav Song</h2>
+  <div class="audio-section">
+
+    <div class="audio-card">
+      <h3>🎵 Song</h3>
+      <!-- Tukar "lagu1.mp3" kepada nama fail mp3 anda -->
+      <p>I'd Rather Pretend</p>
+      <audio controls>
+        <source src="lagu1.mp3" type="audio/mpeg">
+        Browser anda tidak menyokong audio. Sila guna browser lain.
+      </audio>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <h2 class="section-title">🎬 Video</h2>
+  <div class="video-section">
+
+    <div class="video-card">
+      <h3>🎬 Video</h3>
+      <!-- Tukar "video1.mp4" kepada nama fail mp4 anda -->
+      <p style="color:#94a3b8; font-size:13px; margin-bottom:15px;">Project FYP</p>
+      <video controls>
+        <source src="video1.mp4" type="video/mp4">
+        Browser anda tidak menyokong video. Sila guna browser lain.
+      </video>
+    </div>
+
+  
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title">Contact Me</h2>
+  <div class="card">
+    <table>
+      <tr><td class="label">Email</td><td>abedulfariz97@gmail.com</td></tr>
+      <tr><td class="label">Phone</td><td>+60 11-69878890</td></tr>
+      <tr><td class="label">Address</td><td>7, Jln 47/10 Taman Koperasi Polis Fasa 2 68100, Batu Caves, Selangor</td></tr>
+      <tr><td class="label">GitHub</td><td>github.com/abdulfariz97</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- BACK TO TOP -->
+<button onclick="topFunction()" id="topBtn">↑</button>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Abdul Fariz<br><br>Designed and Developed by Abdul Fariz<br><br>This website is created for educational purposes only.</p>
+</footer>
+
+<script>
+  let mybutton = document.getElementById("topBtn");
+  window.onscroll = function() { scrollFunction(); };
+
+  function scrollFunction() {
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      mybutton.style.display = "block";
+    } else {
+      mybutton.style.display = "none";
+    }
+  }
+
+  function topFunction() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+</script>
+
+</body>
+</html>
